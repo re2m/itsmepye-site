@@ -5,18 +5,33 @@ const links = [
 	{ label: "브런치 글 읽으러 가기", href: "https://brunch.co.kr/@4af4962510ae4a8" },
 	// "포트폴리오 확인하기" is hidden until the portfolio page exists (an inert link reads as unfinished).
 ];
+const channel = [
+	{ title: "AI로 만들어요", text: "토스 미니앱, 송편 선물 서비스, 목표 시스템까지. 아이디어만 있으면 AI와 대화하며 실제로 작동하는 서비스로 완성해요." },
+	{ title: "AI에게 맡겨요", text: "클로드로 카카오톡 자동 발송하기, 1시간 만에 3D 요소 만들기처럼 반복되는 일과 어려운 작업을 AI에게 맡기는 방법을 알려드려요." },
+	{ title: "과정까지 나눠요", text: "잘 된 결과뿐 아니라 막혔던 부분, 들어간 시간과 비용까지 숨기지 않고 보여드려요. 하고 싶은 일로 수익화하는 과정도요." },
+];
 ---
-<BaseLayout title="About — 프예의 공간" description="마케터이자 새로운 것을 끊임없이 찾는 다능인, 프예를 소개합니다." current="about">
+<BaseLayout title="About — 프예의 공간" description="마케터이자 다능인, AI와 함께 호기심을 쓸모 있는 것으로 만드는 프예를 소개합니다." current="about">
 	<section class="about-hero">
 		<div class="about-text">
 			<p class="about-kicker">ABOUT</p>
 			<h1>안녕하세요,<br />프예입니다</h1>
-			<p class="about-lead">마케터이자 새로운 것을 끊임없이 찾는 다능인. 생활 속 작은 문제를 서비스로 만들고, 시행착오에서 얻은 정보를 기록하며, 나의 기준대로 살아가는 방법을 공유합니다.</p>
+			<p class="about-lead">마케터이자 새로운 것을 끊임없이 찾는 다능인. 개발·디자인 비전공자지만 AI와 함께 생활 속 작은 문제를 서비스로 만들고, 시행착오에서 얻은 방법을 누구나 따라 할 수 있게 기록합니다.</p>
 			<ul class="about-links">
 				{links.map((link) => <li><a href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a></li>)}
 			</ul>
 		</div>
 		<div class="about-photo"><img src="/images/site/profile-about.webp" alt="딸기 모자를 쓰고 웃고 있는 프예" width="1080" height="1080" /></div>
+	</section>
+
+	<section class="about-channel">
+		<p class="channel-kicker">CHANNEL</p>
+		<h2>AI로 호기심을<br />쓸모 있게 만드는 채널</h2>
+		<p class="channel-lead">인스타그램 <a href="https://www.instagram.com/itsme_pye/" target="_blank" rel="noreferrer">@itsme_pye</a>에서는 비전공자가 AI와 함께 직접 만들고, 부딪히고, 알게 된 것들을 릴스로 나눠요. 코드를 몰라도, 디자인을 배우지 않았어도 괜찮아요. AI에게 무엇을 어떻게 맡기면 되는지 프예가 먼저 해보고 보여드릴게요.</p>
+		<ol class="channel-points">
+			{channel.map((c, i) => <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{c.title}</h3><p>{c.text}</p></li>)}
+		</ol>
+		<a class="btn" href="https://www.instagram.com/itsme_pye/" target="_blank" rel="noreferrer">@itsme_pye 팔로우하기 ↗</a>
 	</section>
 
 	<section class="about-cards">
@@ -36,6 +51,15 @@ const links = [
 	.about-photo { padding: 56px 56px 56px 0; }
 	.about-photo img { width: 100%; height: auto; max-width: 480px; margin-left: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; }
 
+	.about-channel { width: min(1100px, 100%); margin: 96px auto 0; text-align: center; word-break: keep-all; }
+	.channel-kicker { margin: 0; color: var(--accent-dark); font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+	.about-channel h2 { margin: 12px 0 20px; font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+	.channel-lead { max-width: 640px; margin: 0 auto 40px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+	.channel-lead a { color: var(--accent-dark); font-weight: 600; }
+	.channel-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0 0 40px; padding: 0; list-style: none; text-align: left; }
+	.channel-points li { padding: 28px 28px 26px; background: var(--mint); border-radius: 20px; }
+	.channel-points h3 { margin: 14px 0 8px; font-size: 20px; font-weight: 600; }
+	.channel-points p { margin: 0; color: #3c4a48; font-size: 15px; line-height: 1.7; }
 	.about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: min(1100px, 100%); margin: 96px auto 0; }
 	.about-card { display: block; padding: 36px 36px 32px; background: var(--soft); border-radius: 20px; transition: background .2s; }
 	.about-card:hover { background: #ECEDEF; }
@@ -50,6 +74,9 @@ const links = [
 		.about-lead { font-size: 16px; }
 		.about-photo { padding: 32px 28px 28px; }
 		.about-photo img { max-width: none; margin: 0; border-radius: 18px; }
+		.about-channel { margin-top: 64px; }
+		.channel-lead { font-size: 16px; }
+		.channel-points { grid-template-columns: 1fr; }
 		.about-cards { grid-template-columns: 1fr; margin-top: 64px; }
 					}
 </style>
