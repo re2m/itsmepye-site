@@ -1,5 +1,23 @@
 ---
 import SectionPage from "../components/SectionPage.astro";
 import { categories, notes } from "../data/content";
+const fmt = (d?: string) => d?.replaceAll("-", ".");
 ---
-<SectionPage current="notes" kicker="Category" title={categories.notes.title} description={[...categories.notes.tagline]} items={notes} />
+<SectionPage current="notes" kicker="Category" title={categories.notes.title} description={[...categories.notes.tagline]} items={notes}>
+	<h2>Notes는 어떤 곳인가요?</h2>
+	<p>Notes는 제가 직접 해보면서 알게 된 방법을 누구나 따라 할 수 있도록 정리한 가이드 모음이에요. 처음 해보는 사람이 막히는 지점, 실제로 써본 도구와 설정값, 시행착오까지 순서대로 담으려고 해요.</p>
+	<p>글은 두 종류예요. <b>가이드북</b>은 한 가지 목표를 처음부터 끝까지 따라가는 긴 안내서이고, <b>TIP</b>은 한 가지 작업을 빠르게 해낼 수 있도록 핵심만 추린 글이에요.</p>
+
+	<h2>전체 글</h2>
+	<ul>
+		{notes.map((n) => <li><a href={n.href}>{n.title}</a> ({n.label}{n.published && `, ${fmt(n.updated ?? n.published)}`}) — {n.summary}</li>)}
+	</ul>
+
+	<h2>글을 쓰는 원칙</h2>
+	<ul>
+		<li>직접 해보고 결과를 확인한 방법만 써요.</li>
+		<li>글마다 작성일과 수정일을 적고, 도구나 화면이 바뀌면 내용을 고쳐요.</li>
+		<li>협찬이나 광고를 받은 내용이 있으면 글 첫머리에 밝혀요.</li>
+		<li>틀린 내용을 발견하면 <a href="mailto:leeyr991229@gmail.com">이메일</a>로 알려주세요. 확인 후 바로 고칠게요.</li>
+	</ul>
+</SectionPage>

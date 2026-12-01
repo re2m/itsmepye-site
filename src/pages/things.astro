@@ -2,4 +2,17 @@
 import SectionPage from "../components/SectionPage.astro";
 import { categories, things } from "../data/content";
 ---
-<SectionPage current="things" kicker="Category" title={categories.things.title} description={[...categories.things.tagline]} items={things} />
+<SectionPage current="things" kicker="Category" title={categories.things.title} description={[...categories.things.tagline]} items={things}>
+	<h2>Things는 어떤 곳인가요?</h2>
+	<p>Things는 생활하면서 느낀 작은 불편을 직접 해결해 보려고 만든 서비스와 도구를 모아 둔 곳이에요. 개발이나 디자인을 전공하지 않았지만, AI와 노코드 도구를 활용해 실제로 쓸 수 있는 형태까지 만들어 보는 것을 목표로 해요.</p>
+	<p>모든 서비스는 무료로 이용할 수 있고, 회원가입 없이 바로 써볼 수 있어요. 개인정보를 다루는 서비스는 따로 개인정보처리방침과 이용약관을 두고 있어요.</p>
+
+	<h2>지금 있는 서비스</h2>
+	<ul>
+		{things.map((t) => <li><a href={t.href}>{t.title}</a> — {t.summary}</li>)}
+	</ul>
+
+	<h2>이렇게 만들어요</h2>
+	<p>먼저 제가 직접 겪은 불편에서 시작해요. 종이 노트와 펜으로 하던 목표 관리를 몇 번의 질문으로 끝낼 수 없을까, 명절에 마음을 전할 가벼운 방법은 없을까 같은 질문이에요. 그다음 화면을 그리고, AI와 함께 코드를 만들어 실제로 쓸 수 있는 형태로 공개해요. 공개한 뒤에도 써보면서 불편한 부분을 계속 고쳐요.</p>
+	<p>만드는 과정에서 알게 된 방법은 <a href="/notes">Notes</a>에 가이드로 정리하고 있어요. 써보고 불편한 점이나 버그를 발견하면 <a href="mailto:leeyr991229@gmail.com">이메일</a>이나 인스타그램 DM으로 알려주세요.</p>
+</SectionPage>

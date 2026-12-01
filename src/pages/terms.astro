@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const effective = "2026년 12월 1일";
+---
+<BaseLayout title="이용약관 — 프예의 공간" description="프예의 공간(www.itsmepye.site) 이용약관입니다. 콘텐츠 저작권, 인용 방법, 서비스 이용 시 유의사항을 안내합니다.">
+	<section class="page-intro">
+		<p class="kicker">Terms</p>
+		<h1>이용약관</h1>
+	</section>
+
+	<article class="policy">
+		<p class="lead">이 약관은 프예가 운영하는 프예의 공간(www.itsmepye.site, 이하 '사이트')을 이용할 때 지켜야 할 사항과 운영자와 이용자의 권리, 책임을 정합니다. 사이트를 이용하면 이 약관에 동의한 것으로 봅니다.</p>
+
+		<h2>1. 사이트가 제공하는 것</h2>
+		<ul>
+			<li>Things: 운영자가 직접 만든 서비스와 도구</li>
+			<li>Notes: 운영자가 직접 해보고 정리한 가이드와 팁</li>
+		</ul>
+		<p>사이트의 모든 콘텐츠와 서비스는 무료로 제공되며, 회원가입 없이 이용할 수 있습니다.</p>
+
+		<h2>2. 콘텐츠 저작권과 인용</h2>
+		<p>사이트에 게시된 글, 이미지, 썸네일, 디자인, 서비스 화면의 저작권은 운영자에게 있습니다. 단, 각 글에서 출처를 밝힌 외부 자료는 해당 권리자에게 권리가 있습니다.</p>
+		<ul>
+			<li>개인적인 학습과 참고 목적으로 읽고 따라 해보는 것은 자유롭게 할 수 있습니다.</li>
+			<li>일부를 인용할 때는 출처(프예의 공간과 해당 글 주소)를 함께 표기해 주세요.</li>
+			<li>글 전체나 대부분을 복제해 다른 곳에 게시하거나, 상업적으로 이용하려면 미리 운영자의 동의를 받아야 합니다.</li>
+		</ul>
+
+		<h2>3. 정보의 정확성과 책임</h2>
+		<p>Notes의 가이드는 운영자가 작성 시점에 직접 확인한 내용입니다. 외부 도구와 서비스의 화면, 가격, 정책은 바뀔 수 있으므로 글에 표시된 작성일과 수정일을 확인해 주세요. 사이트의 정보는 참고용이며, 이를 바탕으로 한 판단과 결과의 책임은 이용자에게 있습니다. 운영자는 고의나 중대한 과실이 없는 한 사이트 이용으로 생긴 손해에 대해 책임을 지지 않습니다.</p>
+
+		<h2>4. 개별 서비스</h2>
+		<p>Things의 일부 서비스는 별도의 약관과 개인정보처리방침을 둡니다. 해당 서비스를 이용할 때는 그 약관이 이 약관보다 먼저 적용됩니다.</p>
+		<ul>
+			<li>나만의 목표 시스템 만들기: <a href="/things/goal/terms/">이용약관</a> · <a href="/things/goal/privacy/">개인정보처리방침</a></li>
+		</ul>
+
+		<h2>5. 이용자가 하지 말아야 할 행위</h2>
+		<ul>
+			<li>사이트나 서비스의 정상적인 운영을 방해하는 행위(과도한 자동 요청, 취약점 악용 등)</li>
+			<li>서비스를 이용해 타인의 권리를 침해하거나 법령에 어긋나는 내용을 만들고 공유하는 행위</li>
+			<li>사이트에 게재된 광고를 부정한 방법으로 클릭하거나 클릭을 유도하는 행위</li>
+		</ul>
+
+		<h2>6. 광고와 외부 링크</h2>
+		<p>사이트에는 Google 애드센스 광고가 표시될 수 있습니다. 광고와 외부 링크로 연결된 사이트의 내용은 각 사이트의 책임이며, 운영자는 그 내용을 보증하지 않습니다. 광고와 쿠키에 대한 자세한 내용은 <a href="/privacy">개인정보처리방침</a>을 확인해 주세요.</p>
+
+		<h2>7. 서비스 변경과 중단</h2>
+		<p>운영자는 콘텐츠와 서비스를 고치거나, 더 이상 운영하기 어려운 경우 중단할 수 있습니다. 중요한 변경이 있으면 사이트에 알립니다.</p>
+
+		<h2>8. 약관의 변경</h2>
+		<p>이 약관을 바꿀 때는 시행일과 변경 내용을 이 페이지에 게시합니다. 변경된 약관은 게시한 날부터 적용됩니다.</p>
+
+		<h2>9. 문의</h2>
+		<p>약관에 대한 문의는 <a href="mailto:leeyr991229@gmail.com">leeyr991229@gmail.com</a>으로 보내주세요.</p>
+
+		<p class="effective">시행일: {effective}</p>
+	</article>
+</BaseLayout>
+<style>
+	.policy { max-width: 780px; margin: 0 auto; color: var(--ink); font-size: 17px; line-height: 1.75; }
+	.policy .lead { margin: 0 0 8px; font-size: 18px; }
+	.policy h2 { margin: 56px 0 14px; color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1.4; }
+	.policy p { margin: 0 0 12px; }
+	.policy ul { margin: 0 0 12px; padding-left: 1.2em; }
+	.policy li { margin-bottom: 6px; }
+	.policy a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+	.policy a:hover { opacity: .7; }
+	.policy table { width: 100%; margin: 8px 0 14px; border-collapse: collapse; font-size: 16px; }
+	.policy th, .policy td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+	.policy th { background: var(--soft); font-weight: 600; }
+	.policy .effective { margin-top: 40px; color: var(--muted); font-size: 15px; }
+
+	@media (max-width: 760px) {
+		.policy { font-size: 16px; }
+		.policy .lead { font-size: 16px; }
+		.policy h2 { margin-top: 44px; font-size: 19px; }
+		.policy table { font-size: 14px; }
+	}
+</style>
