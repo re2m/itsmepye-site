@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { notes } from "../data/content";
 interface Props {
 	title: string;
 	description: string;
@@ -13,8 +14,12 @@ interface Props {
 	ogImage?: string;
 }
 const { title, description, icon, accent, accentInk, body, ogImage } = Astro.props;
+// Dates live with the note's entry in content.ts (matched by URL).
+const path = Astro.url.pathname.replace(/\/+$/, "");
+const entry = notes.find((n) => n.href.replace(/\/+$/, "") === path);
+const fmt = (d: string) => d.replaceAll("-", ".");
 ---
-<BaseLayout title={`${title} — 프예의 공간`} description={description} current="notes" image={ogImage} type="article">
+<BaseLayout title={`${title} — 프예의 공간`} description={description} current="notes" image={ogImage} type="article" ads published={entry?.published} updated={entry?.updated}>
 	<article class="note" style={`--accent:${accent};--accent-ink:${accentInk}`}>
 		<header class="note-head">
 			<a class="note-back" href="/notes">← Notes</a>
@@ -22,6 +27,13 @@ const { title, description, icon, accent, accentInk, body, ogImage } = Astro.pro
 			<p class="note-kicker">프예 TIP</p>
 			<h1>{title}</h1>
 			<p class="note-desc">{description}</p>
+			{entry?.published && (
+				<p class="note-date">
+					<time datetime={entry.published}>작성 {fmt(entry.published)}</time>
+					{entry.updated && <Fragment> · <time datetime={entry.updated}>수정 {fmt(entry.updated)}</time></Fragment>}
+					<span> · 글 프예</span>
+				</p>
+			)}
 		</header>
 		<div class="note-body" set:html={body} />
 		<footer class="note-foot">
@@ -38,6 +50,7 @@ const { title, description, icon, accent, accentInk, body, ogImage } = Astro.pro
 	.note-kicker { display: inline-block; margin: 24px 0 12px; padding: 4px 10px; color: var(--accent-ink); background: var(--accent); border-radius: 6px; font-size: 14px; font-weight: 700; }
 	.note-head h1 { margin: 0; color: var(--ink); font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
 	.note-desc { margin: 16px 0 0; color: var(--muted); font-size: 18px; }
+	.note-date { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
 	.note-foot { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
 	.note-foot a { color: var(--accent-dark); font-weight: 600; }
 

@@ -9,6 +9,11 @@ interface Props {
 	type?: "website" | "article";
 	/** Keep the page out of search results (e.g. 404). */
 	noindex?: boolean;
+	/** Load the AdSense script. Only for pages with substantial original text (home, notes). */
+	ads?: boolean;
+	/** ISO dates for articles (og article:published_time / modified_time). */
+	published?: string;
+	updated?: string;
 }
 const {
 	title = "프예의 공간 - 작은 호기심을 쓸모있는 것으로",
@@ -17,6 +22,9 @@ const {
 	image = "/images/og/default.png",
 	type = "website",
 	noindex = false,
+	ads = false,
+	published,
+	updated,
 } = Astro.props;
 // Same form as the live links and the sitemap: no trailing slash except the home page.
 const canonical = new URL(Astro.url.pathname.replace(/\/+$/, "") || "/", Astro.site);
@@ -53,6 +61,8 @@ const instagram = "https://www.instagram.com/itsme_pye/";
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		{published && <meta property="article:published_time" content={published} />}
+		{updated && <meta property="article:modified_time" content={updated} />}
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -63,7 +73,7 @@ const instagram = "https://www.instagram.com/itsme_pye/";
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 		<title>{title}</title>
-		<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8925992207022674" crossorigin="anonymous"></script>
+		{ads && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8925992207022674" crossorigin="anonymous"></script>}
 	</head>
 	<body>
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRDKS448" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -85,7 +95,7 @@ const instagram = "https://www.instagram.com/itsme_pye/";
 			</div>
 			<div class="footer-bottom">
 				<p>Instagram <a href={instagram} target="_blank" rel="noreferrer">@itsme_pye</a> · <a href="mailto:leeyr991229@gmail.com">leeyr991229@gmail.com</a></p>
-				<p><a href="/privacy">개인정보처리방침</a></p>
+				<p><a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>
 				<p>© 2026 itsmepye</p>
 			</div>
 		</footer>

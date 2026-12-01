@@ -7,6 +7,9 @@ export interface Entry {
 	imageAlt?: string;
 	summary: string;
 	label: string;
+	/** Notes only: first published / last meaningfully updated (YYYY-MM-DD), shown on the article. */
+	published?: string;
+	updated?: string;
 }
 
 export const categories = {
@@ -32,8 +35,8 @@ export const things: Entry[] = [
 ];
 
 export const notes: Entry[] = [
-	{ title: "비개발자를 위한 토스 미니앱 출시 가이드북", href: "/notes/appintoss", image: "/images/thumbs/appintoss.svg", label: "가이드북", summary: "개발 지식 없이 AI와 함께 토스 미니앱을 기획하고, 디자인하고, 출시하기까지 4단계." },
-	{ title: "1시간 만에 360도 회전 3D 요소 만들기", href: "/notes/3dedit", image: "/images/thumbs/3dedit.svg", label: "TIP", summary: "디자인 비전공자도 1시간이면 360도 회전하는 Clay 3D 요소를 만들 수 있어요." },
-	{ title: "클로드로 카카오톡 자동 발송 설정하는 방법", href: "/notes/kakaochat", image: "/images/thumbs/kakaochat.svg", label: "TIP", summary: "클로드에게 \"카카오톡으로 보내줘\" 한마디면 주식 현황, 할 일, 뉴스 요약이 도착해요." },
-	{ title: "나만의 다이어리 만드는 방법", href: "/notes/tip-diary", image: "/images/thumbs/diary.svg", label: "TIP", summary: "판형부터 내지, 표지, 제본, 발주까지. 1년 내내 애정하며 쓸 다이어리를 직접 만들어요." },
+	{ title: "비개발자를 위한 토스 미니앱 출시 가이드북", href: "/notes/appintoss", published: "2026-11-18", image: "/images/thumbs/appintoss.svg", label: "가이드북", summary: "개발 지식 없이 AI와 함께 토스 미니앱을 기획하고, 디자인하고, 출시하기까지 4단계." },
+	{ title: "1시간 만에 360도 회전 3D 요소 만들기", href: "/notes/3dedit", published: "2026-11-18", updated: "2026-11-19", image: "/images/thumbs/3dedit.svg", label: "TIP", summary: "디자인 비전공자도 1시간이면 360도 회전하는 Clay 3D 요소를 만들 수 있어요." },
+	{ title: "클로드로 카카오톡 자동 발송 설정하는 방법", href: "/notes/kakaochat", published: "2026-11-18", image: "/images/thumbs/kakaochat.svg", label: "TIP", summary: "클로드에게 \"카카오톡으로 보내줘\" 한마디면 주식 현황, 할 일, 뉴스 요약이 도착해요." },
+	{ title: "나만의 다이어리 만드는 방법", href: "/notes/tip-diary", published: "2026-11-18", updated: "2026-11-19", image: "/images/thumbs/diary.svg", label: "TIP", summary: "판형부터 내지, 표지, 제본, 발주까지. 1년 내내 애정하며 쓸 다이어리를 직접 만들어요." },
 ];

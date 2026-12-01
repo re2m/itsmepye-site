@@ -34,6 +34,8 @@ for (let i = 0, row = 0; i < items.length; row++) {
 			))}
 		</ul>
 	)}
+
+	{Astro.slots.has("default") && <section class="section-about"><slot /></section>}
 </BaseLayout>
 <style>
 	/* Rows alternate: 2 wide cards, then 3 narrow cards */
@@ -50,11 +52,20 @@ for (let i = 0, row = 0; i < items.length; row++) {
 	.card:hover .card-image img { transform: scale(1.04); }
 	.card-title { padding: 16px 6px 6px; font-size: 20px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
 
-	@media (max-width: 1100px) {
-	}
+	/* Text block under the grid: what this category is and how it is made */
+	.section-about { width: min(780px, 100%); margin: 112px auto 0; color: var(--ink); font-size: 17px; line-height: 1.8; word-break: keep-all; }
+	.section-about :global(h2) { margin: 48px 0 12px; font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+	.section-about :global(h2:first-child) { margin-top: 0; }
+	.section-about :global(p) { margin: 0 0 14px; }
+	.section-about :global(ul) { margin: 0 0 14px; padding-left: 1.2em; }
+	.section-about :global(li) { margin-bottom: 8px; }
+	.section-about :global(a) { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+	.section-about :global(b) { font-weight: 700; }
 	@media (max-width: 760px) {
 		.card-grid { grid-template-columns: 1fr; gap: 16px; }
 		.card-grid li.wide, .card-grid li.narrow { grid-column: auto; }
 		.card-title { padding-top: 14px; font-size: 18px; }
+		.section-about { margin-top: 80px; font-size: 16px; }
+		.section-about :global(h2) { font-size: 21px; }
 	}
 </style>
