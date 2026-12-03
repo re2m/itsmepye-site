@@ -1,0 +1,92 @@
+---
+// Text intro page for a Thing (a hosted app): what it is, how to use it, privacy, FAQ.
+// The app itself stays at `appHref`; this page gives search engines and readers real text about it.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { things } from "../data/content";
+interface Props {
+	title: string;
+	description: string;
+	/** URL of the app itself. */
+	appHref: string;
+	appLabel: string;
+	/** Card thumbnail (public path), shown in the header. */
+	image: string;
+	/** Main color of the app and a readable ink on it. */
+	accent: string;
+	accentInk: string;
+	ogImage?: string;
+}
+const { title, description, appHref, appLabel, image, accent, accentInk, ogImage } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, "");
+const entry = things.find((t) => t.href.replace(/\/+$/, "") === path);
+const fmt = (d: string) => d.replaceAll("-", ".");
+---
+<BaseLayout title={`${title} — 프예의 공간`} description={description} current="things" image={ogImage} type="article" ads published={entry?.published} updated={entry?.updated}>
+	<article class="thing" style={`--thing:${accent};--thing-ink:${accentInk}`}>
+		<header class="thing-head">
+			<a class="thing-back" href="/things">← Things</a>
+			<div class="thing-hero">
+				<div class="thing-hero-text">
+					<p class="thing-kicker">프예가 만든 서비스</p>
+					<h1>{title}</h1>
+					<p class="thing-desc">{description}</p>
+					{entry?.published && (
+						<p class="thing-date">
+							<time datetime={entry.published}>공개 {fmt(entry.published)}</time>
+							{entry.updated && <Fragment> · <time datetime={entry.updated}>소개 수정 {fmt(entry.updated)}</time></Fragment>}
+							<span> · 만든 사람 프예</span>
+						</p>
+					)}
+					<a class="btn thing-cta" href={appHref}>{appLabel} →</a>
+				</div>
+				<div class="thing-thumb"><img src={image} alt="" width="1200" height="800" /></div>
+			</div>
+		</header>
+		<div class="thing-body"><slot /></div>
+		<footer class="thing-foot">
+			<p>직접 써보는 게 가장 빨라요.</p>
+			<a class="btn thing-cta" href={appHref}>{appLabel} →</a>
+		</footer>
+	</article>
+</BaseLayout>
+<style>
+	.thing { max-width: 860px; margin: 0 auto; color: var(--ink); font-size: 17px; line-height: 1.8; word-break: keep-all; }
+	.thing-head { padding: 48px 0 40px; border-bottom: 1px solid var(--line); }
+	.thing-back { display: inline-block; margin-bottom: 32px; color: var(--muted); font-size: 15px; }
+	.thing-back:hover { color: var(--ink); }
+	.thing-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+	.thing-kicker { display: inline-block; margin: 0 0 14px; padding: 4px 10px; color: var(--thing-ink); background: var(--thing); border-radius: 6px; font-size: 14px; font-weight: 700; }
+	.thing-head h1 { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+	.thing-desc { margin: 16px 0 0; color: var(--muted); font-size: 18px; line-height: 1.7; }
+	.thing-date { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+	.thing-cta { margin-top: 24px; }
+	.thing-thumb img { width: 100%; height: auto; border-radius: 16px; }
+
+	.thing-body :global(h2) { margin: 64px 0 16px; font-size: 26px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+	.thing-body :global(h3) { margin: 32px 0 10px; font-size: 19px; font-weight: 700; line-height: 1.5; }
+	.thing-body :global(p) { margin: 0 0 14px; }
+	.thing-body :global(ul), .thing-body :global(ol) { margin: 0 0 16px; padding-left: 1.4em; }
+	.thing-body :global(li) { margin-bottom: 8px; }
+	.thing-body :global(b) { font-weight: 700; }
+	.thing-body :global(a) { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+	.thing-body :global(.table-wrap) { margin: 8px 0 18px; overflow-x: auto; }
+	.thing-body :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; }
+	.thing-body :global(th), .thing-body :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+	.thing-body :global(th) { background: var(--soft); font-weight: 600; white-space: nowrap; }
+	.thing-body :global(.callout) { margin: 0 0 18px; padding: 18px 20px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+	.thing-body :global(.callout > :last-child) { margin-bottom: 0; }
+	.thing-body :global(dl) { margin: 0; }
+	.thing-body :global(dt) { margin-top: 20px; font-weight: 700; }
+	.thing-body :global(dd) { margin: 6px 0 0; }
+
+	.thing-foot { margin-top: 72px; padding: 40px 24px; text-align: center; background: var(--soft); border-radius: 20px; }
+	.thing-foot p { margin: 0; font-size: 18px; font-weight: 600; }
+
+	@media (max-width: 760px) {
+		.thing { font-size: 16px; }
+		.thing-hero { grid-template-columns: 1fr; gap: 28px; }
+		.thing-thumb { order: -1; }
+		.thing-head h1 { font-size: 30px; }
+		.thing-body :global(h2) { margin-top: 52px; font-size: 22px; }
+	}
+</style>

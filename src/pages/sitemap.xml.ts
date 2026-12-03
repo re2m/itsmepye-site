@@ -10,6 +10,8 @@ export const GET: APIRoute = ({ site }) => {
 		"/notes",
 		...things.map((e) => e.href),
 		...notes.map((e) => e.href),
+		"/things/ricecake/",
+		"/things/goal/",
 		"/things/goal/privacy/",
 		"/things/goal/terms/",
 		"/privacy",
