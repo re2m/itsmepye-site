@@ -5,15 +5,19 @@ interface Props { current?: "things" | "notes"; title: string; description: stri
 const { current, title, description, items, kicker } = Astro.props;
 const isExternal = (href?: string) => !!href && /^https?:\/\//.test(href);
 // Rows alternate 2 wide cards, then 3 narrow cards (6-column grid).
-// A last row with fewer cards than its slots uses wide cards so no column is left empty.
-const spans: number[] = [];
+// A last row with fewer cards than its slots uses wide cards so no column is left empty,
+// and a lone last card is folded into the row above (2 wide + 1 -> 3 narrow, 3 narrow + 1 -> 2 + 2 wide).
+const rows: number[] = [];
 for (let i = 0, row = 0; i < items.length; row++) {
-	const size = row % 2 === 0 ? 2 : 3;
-	const count = Math.min(size, items.length - i);
-	const span = count === 3 ? 2 : 3;
-	for (let k = 0; k < count; k++) spans.push(span);
+	const count = Math.min(row % 2 === 0 ? 2 : 3, items.length - i);
+	rows.push(count);
 	i += count;
 }
+if (rows.length > 1 && rows[rows.length - 1] === 1) {
+	const prev = rows[rows.length - 2];
+	rows.splice(-2, 2, ...(prev === 2 ? [3] : [2, 2]));
+}
+const spans = rows.flatMap((count) => Array(count).fill(count === 3 ? 2 : 3));
 ---
 <BaseLayout title={`${title} — 프예의 공간`} description={description.join(" ")} current={current}>
 	<section class="page-intro">

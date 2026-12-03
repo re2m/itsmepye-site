@@ -24,7 +24,7 @@ const fmt = (d: string) => d.replaceAll("-", ".");
 		<header class="note-head">
 			<a class="note-back" href="/notes">← Notes</a>
 			<span class="note-icon" aria-hidden="true">{icon}</span>
-			<p class="note-kicker">프예 TIP</p>
+			<p class="note-kicker">프예 {entry?.label ?? "TIP"}</p>
 			<h1>{title}</h1>
 			<p class="note-desc">{description}</p>
 			{entry?.published && (
