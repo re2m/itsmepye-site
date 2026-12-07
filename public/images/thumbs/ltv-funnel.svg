@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <filter id="cut" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="14"/>
+      <feDisplacementMap in="SourceGraphic" scale="16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="#9ACDF5"/>
+  <!-- A figure tipping a big funnel; a coin cut out of the funnel -->
+  <g transform="translate(563.0 425.2) scale(0.899)" filter="url(#cut)">
+    <g fill="none" stroke="#12263D" stroke-linecap="round" stroke-linejoin="round"><path d="M-120 -90 L-120 70" stroke-width="100"/><path d="M-142 90 L-182 180 L-230 204" stroke-width="58"/><path d="M-98 90 L-60 178 L-70 240" stroke-width="58"/><path d="M-150 -60 L-210 0 L-190 64" stroke-width="54"/><path d="M-86 -70 L0 -130 L70 -200" stroke-width="54"/></g><circle cx="-120" cy="-168" r="50" fill="#12263D"/><g transform="rotate(12 140 -150)"><path d="M10 -290 L270 -290 L170 -130 L170 -40 L110 -40 L110 -130 Z" fill="#12263D" stroke="#12263D" stroke-width="24" stroke-linejoin="round"/><circle cx="140" cy="-225" r="38" fill="#9ACDF5"/></g><circle cx="150" cy="40" r="22" fill="#12263D"/><circle cx="130" cy="110" r="16" fill="#12263D"/><ellipse cx="230" cy="220" rx="26" ry="22" fill="#12263D"/>
+  </g>
+</svg>
