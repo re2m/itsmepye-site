@@ -90,6 +90,9 @@ const fmt = (d: string) => d.replaceAll("-", ".");
 	.note-body :global(.toggle-body) { padding: 10px 0 0 18px; border-left: 2px solid var(--line); }
 	.note-body :global(.columns) { display: flex; gap: 16px; margin-bottom: 16px; }
 	.note-body :global(.col) { min-width: 0; }
+	.note-body :global(dl) { margin: 0 0 16px; }
+	.note-body :global(dt) { margin-top: 18px; font-weight: 700; }
+	.note-body :global(dd) { margin: 6px 0 0; }
 	.note-body :global(.toc ol) { margin: 8px 0 0; padding-left: 1.2em; }
 	.note-body :global(.toc a) { color: var(--muted); text-decoration: none; }
 	.note-body :global(.toc a:hover) { color: var(--ink); }

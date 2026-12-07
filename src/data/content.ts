@@ -40,7 +40,7 @@ export const notes: Entry[] = [
 	{ title: "1인 마케터가 팀 리드가 될 때 바꿔야 할 4가지 습관", href: "/notes/marketing-lead", published: "2026-12-03", image: "/images/thumbs/marketing-lead.svg", label: "마케팅", summary: "혼자 다 하던 마케터가 팀을 맡았을 때 필요한 우선순위, 소통, 판단, 기록 습관을 정리했어요." },
 	{ title: "마케팅 시작 전 던질 3가지 질문", href: "/notes/marketing-first-questions", published: "2026-12-03", image: "/images/thumbs/marketing-first-questions.svg", label: "마케팅", summary: "광고 지표보다 고객 행동부터. 마케팅을 실행하기 전에 던질 질문과 일의 순서예요." },
 	{ title: "비개발자를 위한 토스 미니앱 출시 가이드북", href: "/notes/appintoss", published: "2026-11-18", image: "/images/thumbs/appintoss.svg", label: "가이드북", summary: "개발 지식 없이 AI와 함께 토스 미니앱을 기획하고, 디자인하고, 출시하기까지 4단계." },
-	{ title: "1시간 만에 360도 회전 3D 요소 만들기", href: "/notes/3dedit", published: "2026-11-18", updated: "2026-11-19", image: "/images/thumbs/3dedit.svg", label: "TIP", summary: "디자인 비전공자도 1시간이면 360도 회전하는 Clay 3D 요소를 만들 수 있어요." },
-	{ title: "클로드로 카카오톡 자동 발송 설정하는 방법", href: "/notes/kakaochat", published: "2026-11-18", image: "/images/thumbs/kakaochat.svg", label: "TIP", summary: "클로드에게 \"카카오톡으로 보내줘\" 한마디면 주식 현황, 할 일, 뉴스 요약이 도착해요." },
+	{ title: "1시간 만에 360도 회전 3D 요소 만들기", href: "/notes/3dedit", published: "2026-11-18", updated: "2026-12-07", image: "/images/thumbs/3dedit.svg", label: "TIP", summary: "디자인 비전공자도 1시간이면 360도 회전하는 Clay 3D 요소를 만들 수 있어요." },
+	{ title: "클로드로 카카오톡 자동 발송 설정하는 방법", href: "/notes/kakaochat", published: "2026-11-18", updated: "2026-12-07", image: "/images/thumbs/kakaochat.svg", label: "TIP", summary: "클로드에게 \"카카오톡으로 보내줘\" 한마디면 주식 현황, 할 일, 뉴스 요약이 도착해요." },
 	{ title: "나만의 다이어리 만드는 방법", href: "/notes/tip-diary", published: "2026-11-18", updated: "2026-11-19", image: "/images/thumbs/diary.svg", label: "TIP", summary: "판형부터 내지, 표지, 제본, 발주까지. 1년 내내 애정하며 쓸 다이어리를 직접 만들어요." },
 ];
